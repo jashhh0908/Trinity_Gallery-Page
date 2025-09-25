@@ -8,7 +8,22 @@ const SHORTLISTED_IMPORTS = import.meta.glob(
   { eager: true, import: 'default' }
 )
 
-const SHORTLISTED_IMAGES = Object.values(SHORTLISTED_IMPORTS).map((src) => ({ src, alt: '' }))
+// shuffle the images randomly
+const shuffleArray = (array) => {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+const SHORTLISTED_IMAGES = shuffleArray(
+    Object.values(SHORTLISTED_IMPORTS).map((src) => ({ src, alt: '' }))
+)
+
+console.log(`Total images loaded: ${SHORTLISTED_IMAGES.length}`)
+
 
 const Gallery = () => {
     return (
